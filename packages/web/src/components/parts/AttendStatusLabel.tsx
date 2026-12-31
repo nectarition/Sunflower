@@ -1,5 +1,5 @@
 import styled from '@emotion/styled'
-import { CheckIcon, HourglassIcon, PencilSlashIcon } from '@phosphor-icons/react'
+import { CheckIcon, HourglassIcon, XIcon } from '@phosphor-icons/react'
 import { useMemo } from 'react'
 import IconLabel from './IconLabel'
 import type { SoleilCircleStatus } from 'soleil'
@@ -21,7 +21,7 @@ const AttendStatusLabel: React.FC<Props> = props => {
         return {
           className: 'absent',
           text: '欠席',
-          icon: <PencilSlashIcon />
+          icon: <XIcon />
         }
       default:
         return {

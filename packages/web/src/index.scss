@@ -14,6 +14,8 @@
   --text-light-color: #848480;
   --secondary-color: #DFA920;
   --tertiary-color: #957014;
+  --danger-color: #d79595;
+  --success-color: #65b965;
   --disabled-background-color: #d0d0d0;
   --disabled-text-color: #a0a0a0;
 }
@@ -74,8 +76,10 @@ table {
   td {
     padding: 5px 10px;
   }
-  th:empty {
-    display: none;
+  thead {
+    &:not(:has(th:not(:empty))) {
+      display: none;
+    }
   }
 
   tr {
@@ -100,5 +104,9 @@ table {
       background-color: #e0e0e0;
       }
     }
-  } 
+    &:nth-child(2n) th,
+    &:nth-child(2n) td {
+      background-color: #e8e8e8;
+    }
+  }
 }

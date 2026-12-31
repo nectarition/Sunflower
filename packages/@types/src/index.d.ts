@@ -27,7 +27,7 @@ export interface SoleilEvent {
 export interface SoleilCircle {
   name: string
   spaceNumber: string
-  status?: SoleilCircleStatus
+  status: SoleilCircleStatus
   isAdmitted: boolean | null
 }
 export type SoleilCircleAppModel = SoleilCircle & {

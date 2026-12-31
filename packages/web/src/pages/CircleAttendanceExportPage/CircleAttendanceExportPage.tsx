@@ -19,8 +19,8 @@ const CircleAttendanceExportPage: React.FC = () => {
   const attendancesTSV = useMemo(() => {
     if (!circles) return ''
     const tsv = Object.values(circles)
-      .filter(c => c.status !== 0)
-      .map(c => `${c.spaceNumber}\t${c.status === 1 ? 1 : 0}\t${c.updatedAt}`)
+      .filter(c => c.status !== 'None')
+      .map(c => `${c.spaceNumber}\t${c.status === 'Attend' ? 1 : 0}\t${c.updatedAt}`)
       .join('\n')
     return tsv
   }, [circles])

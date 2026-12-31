@@ -13,6 +13,9 @@
       "database_id": "228bcfcd-0bf9-4de6-881f-a8057e49884c"
     }
   ],
+  "vars": {
+    "SOCKBASE_API_URL": "https://api.sockbase.net"
+  },
   "observability": {
     "enabled": false,
     "head_sampling_rate": 1,

@@ -1,6 +1,6 @@
 import { css, type SerializedStyles } from '@emotion/react'
 
-type ColorType =  'danger' | 'default'
+type ColorType =  'success' | 'danger' | 'default'
 type Props = {
   size?: 'small' | 'large'
   color?: ColorType
@@ -41,6 +41,10 @@ const buttonStyle = (props: Props): SerializedStyles => css`
     cursor: unset;
     pointer-events: none;
   }
+
+  ${props.color && (`
+    border: 1px solid var(--${props.color}-color);
+  `)}
 
   ${props.size === 'small' && (`
     width: auto;
