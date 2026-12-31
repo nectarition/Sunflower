@@ -8,7 +8,6 @@ const getAdmissionsAsync = async (c: APIContext, eventId: string): Promise<Sockb
       Authorization: `Bearer ${c.env.SOCKBASE_API_KEY}`
     }
   })
-  console.log(eventId, response.url)
   if (!response.ok) {
     throw new Error(`Failed to fetch events: ${response.status} ${response.statusText}`)
   }
