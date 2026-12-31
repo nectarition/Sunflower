@@ -84,7 +84,7 @@ const EventCircleRollCallPage: React.FC = () => {
     }
 
     await toast.promise(
-      updateCircleStatusByCodeAsync(code, 1, abort),
+      updateCircleStatusByCodeAsync(code, 'Attend', abort),
       {
         loading: '出席登録中…',
         success: () => {
