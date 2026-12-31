@@ -251,6 +251,7 @@ const EventCircleRollCallPage: React.FC = () => {
           <table>
             <thead>
               <tr>
+                <th>#</th>
                 <th>封筒コード</th>
                 <th>結果</th>
                 <th>配置番号</th>
@@ -266,9 +267,10 @@ const EventCircleRollCallPage: React.FC = () => {
                     style={{ textAlign: 'center' }}>登録された封筒コードはありません</td>
                 </tr>
               )}
-              {inputtedCodes.map((code) => {
+              {inputtedCodes.map((code, i) => {
                 const circle = getCircle(code.code)
                 return (<tr key={code.id}>
+                  <td>{inputtedCodes.length - i}</td>
                   <td>{code.code}</td>
                   <td><RollCallStatusLabel status={processResults[code.id]} /></td>
                   <td>{circle?.spaceNumber}</td>
