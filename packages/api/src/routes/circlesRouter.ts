@@ -1,17 +1,19 @@
 import { Hono } from 'hono'
-import { $Enums } from '../generated/prisma'
+import { SoleilCircle, SoleilCircleStatus } from 'soleil'
 import APIError from '../libs/APIError'
 import requiredLogin from '../middlewares/requiredLogin'
-import eventService from '../services/eventService'
-import type { Bindings, Variables } from '../@types'
+import type { APIEnv } from '../@types'
 
-const circlesRouter = new Hono<{ Bindings: Bindings, Variables: Variables }>()
+const circlesRouter = new Hono<APIEnv>()
 
 circlesRouter.get('/circles/:eventCode/:circleCode', requiredLogin, async (c) => {
   const { eventCode, circleCode } = c.req.param()
   const prisma = c.get('prisma')
 
-  const event = await eventService.getEventByCodeAsync(c, eventCode)
+  const event = await prisma.event.findUnique({
+    where: { code: eventCode },
+    include: { organization: true }
+  })
   if (!event) {
     throw new APIError('not-found', 'event-not-found', 'Event not found')
   }
@@ -22,14 +24,24 @@ circlesRouter.get('/circles/:eventCode/:circleCode', requiredLogin, async (c) =>
   if (!circle) {
     throw new APIError('not-found', 'circle-not-found', 'Circle not found')
   }
-  return c.json(circle)
+
+  const results: SoleilCircle = {
+    name: circle.name,
+    spaceNumber: circle.spaceNumber,
+    status: circle.status,
+    isAdmitted: null
+  }
+  return c.json(results)
 })
 
 circlesRouter.post('/circles/:eventCode/:circleCode/status', requiredLogin, async (c) => {
   const { eventCode, circleCode } = c.req.param()
   const prisma = c.get('prisma')
 
-  const event = await eventService.getEventByCodeAsync(c, eventCode)
+  const event = await prisma.event.findUnique({
+    where: { code: eventCode },
+    include: { organization: true }
+  })
   if (!event) {
     throw new APIError('not-found', 'event-not-found', 'Event not found')
   }
@@ -41,19 +53,12 @@ circlesRouter.post('/circles/:eventCode/:circleCode/status', requiredLogin, asyn
     throw new APIError('not-found', 'circle-not-found', 'Circle not found')
   }
 
-  const { status } = await c.req.json() as { status: number }
-
-  const dbStatus: $Enums.CircleStatusTypes =
-    status === 1
-      ? 'Attend'
-      : status === 2
-        ? 'Absent'
-        : 'None'
+  const { status } = await c.req.json() as { status: SoleilCircleStatus }
 
   await prisma.circle.update({
     where: { code: circleCode },
     data: {
-      status: dbStatus,
+      status,
       updatedAt: new Date()
     }
   })

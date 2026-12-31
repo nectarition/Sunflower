@@ -1,6 +1,6 @@
-import { useMemo } from 'react'
 import styled from '@emotion/styled'
 import { CheckIcon, HourglassIcon, PencilSlashIcon } from '@phosphor-icons/react'
+import { useMemo } from 'react'
 import IconLabel from './IconLabel'
 import type { SoleilCircleStatus } from 'soleil'
 
@@ -11,13 +11,13 @@ const AttendStatusLabel: React.FC<Props> = props => {
   const status = useMemo(() => {
   
     switch (props.status) {
-      case 1:
+      case 'Attend':
         return {
           className: 'attended',
           text: '出席',
           icon: <CheckIcon />
         }
-      case 2:
+      case 'Absent':
         return {
           className: 'absent',
           text: '欠席',

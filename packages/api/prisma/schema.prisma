@@ -9,12 +9,12 @@ datasource db {
 }
 
 model user {
-  id                    Int      @id @default(autoincrement())
-  email                 String   @unique
-  name                  String
-  createdAt             DateTime @default(now())
-  oidcSub               String  @unique
-  isAdmin               Boolean  @default(false)
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  createdAt DateTime @default(now())
+  oidcSub   String   @unique
+  isAdmin   Boolean  @default(false)
 
   organizationUsers organizationUser[]
   auditLogs         auditLog[]
@@ -51,15 +51,17 @@ enum UserRoleTypes {
 }
 
 model event {
-  id             Int      @id @default(autoincrement())
-  code           String   @unique
-  name           String
-  organizationId Int
-  date           DateTime @default(now())
+  id              Int      @id @default(autoincrement())
+  code            String   @unique
+  name            String
+  organizationId  Int
+  date            DateTime @default(now())
+  sockbaseEventId String?
 
   organization organization @relation(fields: [organizationId], references: [id])
 
-  circles circle[]
+  circles             circle[]
+  admissionProperties AdmissionProperty[]
 
   @@map("events")
 }
@@ -103,4 +105,15 @@ enum AuditLogActionTypes {
   PasswordChange
   EmailVerification
   CircleStatusUpdate
+}
+
+model AdmissionProperty {
+  id      Int    @id @default(autoincrement())
+  eventId Int
+  code    String @unique
+  hashId  String @unique
+
+  event event @relation(fields: [eventId], references: [id])
+
+  @@map("admission_properties")
 }

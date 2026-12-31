@@ -1,4 +1,4 @@
-import { DownloadSimpleIcon, GearIcon, ListIcon, PencilIcon } from '@phosphor-icons/react'
+import { DownloadSimpleIcon, GearIcon, LinkIcon, ListIcon, PencilIcon } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import FormItem from '../../components/Form/FormItem'
@@ -66,6 +66,13 @@ const EventViewPage: React.FC = () => {
             <IconLabel
               icon={<GearIcon />}
               label="封筒データ設定" />
+          </LinkButton>
+          <LinkButton
+            $inlined
+            to={`/events/${code}/admissions`}>
+            <IconLabel
+              icon={<LinkIcon />}
+              label="入場状態連携設定" />
           </LinkButton>
           <LinkButton
             $inlined

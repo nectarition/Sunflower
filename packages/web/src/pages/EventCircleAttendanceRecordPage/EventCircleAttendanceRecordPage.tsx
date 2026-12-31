@@ -5,6 +5,7 @@ import FormButton from '../../components/Form/FormButton'
 import FormCheckbox from '../../components/Form/FormCheckbox'
 import FormItem from '../../components/Form/FormItem'
 import FormSection from '../../components/Form/FormSection'
+import AdmissionStatusLabel from '../../components/parts/AdmissionStatusLabel'
 import AttendStatusLabel from '../../components/parts/AttendStatusLabel'
 import BlinkField from '../../components/parts/BlinkField'
 import Breadcrumbs from '../../components/parts/Breadcrumbs'
@@ -32,12 +33,12 @@ const EventCircleAttendanceRecordPage: React.FC = () => {
   }, [circles, isShowUnregistered])
 
   const totalCircles = useMemo(() => Object.keys(circles ?? {}).length, [circles])
-  const attendedCircles = useMemo(() => Object.values(circles ?? {}).filter(c => c.status !== 0).length, [circles])
+  const attendedCircles = useMemo(() => Object.values(circles ?? {}).filter(c => c.status !== 'None').length, [circles])
 
   const convertStatusText = useCallback((status: SoleilCircleStatus | undefined) => {
-    return status === 1
+    return status === 'Attend'
       ? '出席済み'
-      : status === 2
+      : status === 'Absent'
         ? '欠席'
         : '未提出'
   }, [])
@@ -148,7 +149,8 @@ const EventCircleAttendanceRecordPage: React.FC = () => {
           <tr>
             <th>配置番号</th>
             <th>サークル名</th>
-            <th>出欠</th>
+            <th>入場</th>
+            {event?.isConfiguredAdmissionLink && <th>出欠</th>}
             {!isShowUnregistered && <th>更新日時</th>}
             <th>封筒コード</th>
             <th>状態変更</th>
@@ -157,35 +159,36 @@ const EventCircleAttendanceRecordPage: React.FC = () => {
         <tbody>
           {!filteredCircles && (
             <tr>
-              <td colSpan={6}>サークルリストを取得中です</td>
+              <td colSpan={7}>サークルリストを取得中です</td>
             </tr>
           )}
           {filteredCircles && Object.keys(filteredCircles).length === 0 && (
             <tr>
-              <td colSpan={6}>該当するサークルが存在しません</td>
+              <td colSpan={7}>該当するサークルが存在しません</td>
             </tr>
           )}
           {filteredCircles && Object.entries(filteredCircles).map(([id, c]) => (
             <tr key={id}>
               <td>{c.spaceNumber}</td>
               <td>{c.name}</td>
-              <td><AttendStatusLabel status={c.status} /></td>
+              <td><AdmissionStatusLabel isAdmitted={c.isAdmitted} /></td>
+              {event?.isConfiguredAdmissionLink && <td><AttendStatusLabel status={c.status} /></td>}
               {!isShowUnregistered && <td>{c.updatedAt && new Date(c.updatedAt).toLocaleString()}</td>}
               <td>{id}</td>
               <td>
-                {c.status !== 2 && (
+                {c.status !== 'Absent' && (
                   <FormButton
                     color={c.status ? 'danger' : undefined}
-                    onClick={() => updateStatus(id, 2)}
+                    onClick={() => updateStatus(id, 'Absent')}
                     size="small">
                     <IconLabel
                       icon={<PencilSlashIcon />}
                       label="欠席" />
                   </FormButton>
                 )}
-                {c.status === 2 && (
+                {c.status === 'Absent' && (
                   <FormButton
-                    onClick={() => updateStatus(id, 1)}
+                    onClick={() => updateStatus(id, 'Attend')}
                     size="small">
                     <IconLabel 
                       icon={<PencilIcon />} 

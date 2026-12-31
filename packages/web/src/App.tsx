@@ -1,10 +1,12 @@
 import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
+import { Toaster } from 'react-hot-toast'
 import WebKitBlurCanceller from './components/parts/WebKitBlurCanceller'
 import AdminEventListPage from './pages/AdminEventListPage/AdminEventListPage'
 import AdminOrganizationListPage from './pages/AdminOrganizationListPage/AdminOrganizationListPage'
 import AdminUserListPage from './pages/AdminUserListPage/AdminUserListPage'
 import CircleAttendanceExportPage from './pages/CircleAttendanceExportPage/CircleAttendanceExportPage'
+import EventAdmissionLinkPage from './pages/EventAdmissionLinkPage/EventAdmissionLinkPage'
 import EventCircleAttendanceRecordPage from './pages/EventCircleAttendanceRecordPage/EventCircleAttendanceRecordPage'
 import EventCircleManagePage from './pages/EventCircleManagePage/EventCircleManagePage'
 import EventCircleRollCallPage from './pages/EventCircleRollCallPage/EventCircleRollCallPage'
@@ -58,6 +60,10 @@ const router = createBrowserRouter([
               {
                 path: 'manage',
                 element: <EventCircleManagePage />
+              },
+              {
+                path: 'admissions',
+                element: <EventAdmissionLinkPage />
               },
               {
                 path: 'export',
@@ -115,6 +121,7 @@ const App: React.FC = () => {
   return (
     <>
       <WebKitBlurCanceller />
+      <Toaster />
       <HelmetProvider>
         <RouterProvider router={router} />
       </HelmetProvider>

@@ -1,3 +1,7 @@
+export type SuccessResult = {
+  success: boolean
+}
+
 export type LoggedInUser = {
   name: string
   isAdmin: boolean
@@ -17,12 +21,14 @@ export interface SoleilEvent {
   name: string
   organization: SoleilOrganization
   date: Date
+  isConfiguredAdmissionLink: boolean
 }
 
 export interface SoleilCircle {
   name: string
   spaceNumber: string
   status?: SoleilCircleStatus
+  isAdmitted: boolean | null
 }
 export type SoleilCircleAppModel = SoleilCircle & {
   updatedAt: number | null
@@ -30,11 +36,8 @@ export type SoleilCircleAppModel = SoleilCircle & {
 
 /**
  * 出欠ステータス
- * 0: 未提出
- * 1: 出席
- * 2: 欠席
  */
-export type SoleilCircleStatus = 0 | 1 | 2
+export type SoleilCircleStatus = 'None' | 'Attend' | 'Absent'
 
 /**
  * 出席登録の処理結果ステータス
@@ -59,6 +62,7 @@ export type SoleilOrganization = {
   name: string
 }
 
-export type SuccessResult = {
-  success: boolean
+export type AdmissionProperty = {
+  code: string
+  hashId: string
 }
